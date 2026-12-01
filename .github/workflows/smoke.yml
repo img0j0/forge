@@ -40,5 +40,6 @@ jobs:
             run python3 ../../tools/qa_quiet84.py app.html $L
             run python3 ../../tools/qa_booktab82.py app.html $L 390
             run python3 ../../tools/qa_simpler85.py app.html $L
+            run python3 ../../tools/qa_size86.py app.html $L
           done
           exit $fail
