@@ -16,11 +16,7 @@
  " joined your binder": "がバインダーに加わりました",
  "Today’s Forgeling is in your binder": "今日のフォージリングはバインダーにいます",
  "<button class=\"ghost favswap\" id=\"btnFavBack\">Show {0} here</button>": "<button class=\"ghost favswap\" id=\"btnFavBack\">ここに{0}を表示</button>",
- "A pack is ready": "パックが届いています",
  "Five new Forgelings, earned by showing up.": "毎日の積み重ねで手に入れた、5体の新しいフォージリング。",
- "Next pack": "次のパック",
- " Rest days and missed days never reset this.": "休みの日や来られなかった日があっても、リセットされません。",
- "{0} more {1} to go.{2}": "あと{0}{1}。{2}",
  "The fire has burned low and your Forgelings are asleep.": "火が小さくなり、フォージリングたちは眠っています。",
  "Something new is waiting by the fire. ": "炉ばたに何か新しいものが届いています。",
  "{0} has a small request. ": "{0}からちいさなお願いがあります。",
@@ -39,7 +35,5 @@
  "Save a copy of your collection": "コレクションのコピーを保存",
  "It all lives on this phone. A copy once a month keeps it safe.": "すべてこの端末の中にあります。月に一度コピーしておくと安心です。",
  "Keep Forgelings on your home screen": "Forgelingsをホーム画面に",
- "A browser can clear a website’s saved data if it sits unopened for a while. On your home screen, your collection is kept.": "ブラウザは、しばらく開いていないサイトの保存データを消すことがあります。ホーム画面に置けば、コレクションは守られます。",
- "day@renderToday": "日",
- "days@renderToday": "日"
+ "A browser can clear a website’s saved data if it sits unopened for a while. On your home screen, your collection is kept.": "ブラウザは、しばらく開いていないサイトの保存データを消すことがあります。ホーム画面に置けば、コレクションは守られます。"
 }

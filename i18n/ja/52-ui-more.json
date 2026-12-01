@@ -3,7 +3,6 @@
  "Your visits are used up for today, so these are just for fun.": "今日のふれあいはおしまいなので、これはお楽しみです。",
  " · {0} pressed": " · {0}枚おし花に",
  "<span class=\"home\">Home</span>@openGames": "<span class=\"home\">ふるさと</span>",
- "<button class=\"moodbtn pcard\" data-game=\"{0}\" data-cid=\"{1}\" style=\"--r:{2}deg\">{3}<div><b>{4}{5}</b><span>{6} plays{7}{8}</span></div></button>": "<button class=\"moodbtn pcard\" data-game=\"{0}\" data-cid=\"{1}\" style=\"--r:{2}deg\">{3}<div><b>{4}{5}</b><span>{6}回プレイ{7}{8}</span></div></button>",
  "<h2>Play a game</h2><p class=\"muted small\">{0}</p>\n    {1}\n    {2}\n    <div class=\"row\" style=\"justify-content:center\"><button class=\"ghost\" data-close>Not now</button></div>": "<h2>ゲームで遊ぶ</h2><p class=\"muted small\">{0}</p>\n    {1}\n    {2}\n    <div class=\"row\" style=\"justify-content:center\"><button class=\"ghost\" data-close>今はやめておく</button></div>",
  "<div class=\"tside\" role=\"group\" aria-label=\"Which side of the map\"><button class=\"chip\" data-tside=\"0\" aria-pressed=\"{0}\">This side</button><button class=\"chip\" data-tside=\"1\" aria-pressed=\"{1}\">Other side</button></div>": "<div class=\"tside\" role=\"group\" aria-label=\"地図のどちら側か\"><button class=\"chip\" data-tside=\"0\" aria-pressed=\"{0}\">こちら側</button><button class=\"chip\" data-tside=\"1\" aria-pressed=\"{1}\">向こう側</button></div>",
  "Each Shade realm keeps its own side of the story. Cross with your lantern to bring its pages home.": "影の地方はそれぞれ、物語のもう半分を持っています。ランタンで渡って、そのページを持ち帰りましょう。",
