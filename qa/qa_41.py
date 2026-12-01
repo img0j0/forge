@@ -14,7 +14,7 @@ def days(s,n):
         x=(d-datetime.timedelta(days=k)).isoformat(); k+=1
         if x in have: continue
         s["history"].append({"date":x,"status":"done","v":0}); n-=1
-def tapm(pg,sel): pg.locator(sel).scroll_into_view_if_needed(); pg.tap(sel); pg.wait_for_timeout(450)
+def tapm(pg,sel): l=pg.locator(sel).first; l.scroll_into_view_if_needed(); l.tap(); pg.wait_for_timeout(450)  # 0.88: a piece can show in Ready and in All pieces
 SHADE5=["thorn","seed","nest","rosehip"]
 bad=[]
 with sync_playwright() as p:
@@ -23,10 +23,10 @@ with sync_playwright() as p:
     s=st(pg); s["settings"]["mood"]="dark"
     for i,c in enumerate(s["cards"]): c["theme"]=[0,0,1,2,3,0][i%6]
     cs=s["cards"]; cs[1]["dark"]=True; s["hearth"]["slots"]=[cs[1]["id"],cs[0]["id"]]; s["hearth"]["sel"]=0
-    load(pg,s); tabto(pg,"hearth"); pg.tap("#hForge"); pg.wait_for_timeout(500); m=mt(pg)
+    load(pg,s); tabto(pg,"hearth"); pg.tap("#hForge"); pg.wait_for_timeout(500); pg.evaluate("()=>document.querySelectorAll('#modal details.fgall').forEach(d=>d.open=true)"); m=mt(pg)
     rec("Lantern","a new player sees the Crossing Lantern in the Forge, saying it needs a charted realm","Crossing Lantern" in m and "a fully charted realm" in m and "no realm fully charted yet" in m,m[-400:])
     rec("Hidden","…but no wards before the lantern","Ward of" not in m)
-    rec("Forge","sixteen pieces are listed (the lantern joins the ten, and 0.45 adds five bright relics)",m.count("Needs ")==16,m[:120])
+    rec("Forge","sixteen pieces are listed (the lantern joins the ten, and 0.45 adds five bright relics)",pg.evaluate("document.querySelectorAll('#modal details.fgall li').length")==16,m[:120])
     closemodals(pg)
     rec("Hidden","no Turn the map over control before the lantern",(openmap(pg) or True) and pg.locator("#mapTurn").count()==0)
     labels=pg.evaluate("[...document.querySelectorAll('.mapsvg text')].map(t=>t.textContent)")
@@ -42,13 +42,13 @@ with sync_playwright() as p:
     for cid,n in [("acorn",2),("leaf",2),("snow",3),("flower",1)]: s["curios"][cid]={"n":n,"cid":0,"at":s["date"]}
     load(pg,s); tabto(pg,"hearth"); t=pg.inner_text("#hLantern")
     rec("Lantern","a charted realm puts a line at the Hearth","A charted realm is waiting for a lantern" in t and "You have what it needs" in t,t)
-    pg.tap("#hForge"); pg.wait_for_timeout(500)
+    pg.tap("#hForge"); pg.wait_for_timeout(500); pg.evaluate("()=>document.querySelectorAll('#modal details.fgall').forEach(d=>d.open=true)")
     first=pg.evaluate("document.querySelector('#modal .forgel li b').textContent")
     rec("Lantern","…and lists the lantern first",first=="Crossing Lantern",first)
     e0=pg.evaluate("+document.getElementById('hEmbers').textContent.split(' ')[0]") if pg.locator("#hEmbers").count() else 0
     tapm(pg,"#modal [data-fmake='xlantern']"); m=mt(pg)
     s=st(pg)
-    rec("Lantern","making it takes one spare from each of three realms and 6 embers",s["curios"]["acorn"]["n"]==1 and s["curios"]["leaf"]["n"]==1 and s["curios"]["snow"]["n"]==2 and s["forge"]["spent"]==6 and "xlantern" in s["forge"]["made"],[s["curios"][k]["n"] for k in ("acorn","leaf","snow")])
+    rec("Lantern","0.88: making it takes 6 embers and no curios",s["curios"]["acorn"]["n"]==2 and s["curios"]["leaf"]["n"]==2 and s["curios"]["snow"]["n"]==3 and s["forge"]["spent"]==6 and "xlantern" in s["forge"]["made"],[s["curios"][k]["n"] for k in ("acorn","leaf","snow")])
     rec("Lantern","the finished lantern is signed and offers to turn the map over","Forged by" in m and pg.locator("#modal #fgTurn").count()==1,m[:200])
     bad+=["made: "+v for v in axe(pg)]
     tapm(pg,"#modal #fgTurn"); pg.wait_for_timeout(400)
@@ -101,8 +101,8 @@ with sync_playwright() as p:
     pg.evaluate("()=>document.querySelector('.tab[data-tab=\"book\"]').click()"); pg.wait_for_timeout(300); t=pg.inner_text("#view-chronicle")
     rec("Ribbons","with the lantern, the Lantern Light goal is kept in the save (ribbons retired 0.80)","cross1" in (st(pg).get("ribbons") or []))
     # ---------- a ward ----------
-    s=st(pg); s["curios"]["nest"]={"n":3,"cid":0,"at":s["date"]}; days(s,4); load(pg,s); tabto(pg,"hearth"); pg.tap("#hForge"); pg.wait_for_timeout(500); m=mt(pg)
-    rec("Ward","the Forge now lists five wards, made from Shade spares","Ward of Bramble" in m and "Ward of Void" in m and "Needs 2 Bramble spares" in m,m[:120])
+    s=st(pg); s["curios"]["nest"]={"n":3,"cid":0,"at":s["date"]}; days(s,4); load(pg,s); tabto(pg,"hearth"); pg.tap("#hForge"); pg.wait_for_timeout(500); pg.evaluate("()=>document.querySelectorAll('#modal details.fgall').forEach(d=>d.open=true)"); m=mt(pg)
+    rec("Ward","the Forge now lists five wards, each needing two of its Shade realm's curios found (0.88)","Ward of Bramble" in m and "Ward of Void" in m and "two Void curios found" in m,m[:120])
     tapm(pg,"#modal [data-fmake='ward0']"); m=mt(pg)
     rec("Ward","the ward is forged and can be worn by whoever helped",pg.locator("#modal [data-equip='ward0']").count()==1,m[:160])
     tapm(pg,"#modal [data-equip='ward0']"); s=st(pg); wc=[c for c in s["cards"] if c.get("keep")=="ward0"]

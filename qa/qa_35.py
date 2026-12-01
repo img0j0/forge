@@ -10,7 +10,7 @@ def embers(pg): return pg.evaluate("()=>{const s=JSON.parse(localStorage.getItem
 def forge_sheet(pg):
     tabto(pg,"hearth")
     if not pg.locator("#hForge").count(): print("DEBUG no hForge; modal:",mt(pg)[:200],"| hearth:",pg.inner_text("#view-hearth")[:200])
-    pg.tap("#hForge"); pg.wait_for_timeout(400); return mt(pg)
+    pg.tap("#hForge"); pg.wait_for_timeout(400); pg.evaluate("()=>document.querySelectorAll('#modal details.fgall').forEach(d=>d.open=true)"); return mt(pg)  # 0.88: everything is under All pieces
 def do_day(pg,allin=False):
     tabto(pg,"today"); turn_card(pg); pg.wait_for_timeout(500)
     pg.evaluate("()=>{const o=document.getElementById('vOk');o&&o.click()}"); pg.wait_for_timeout(300); pg.tap("#btnAll" if allin else "#btnDone"); pg.wait_for_timeout(800)
@@ -40,8 +40,8 @@ with sync_playwright() as p:
     # ---------- the sheet: every recipe visible, nothing affordable without spares ----------
     t=forge_sheet(pg)
     names=["Charm of Meadow","Charm of Ember","Charm of Tide","Charm of Frost","Charm of Dusk","Wanderer’s bell","Compass","A copper kettle","An iron stand","Wind chimes"]
-    rec("Sheet","all ten recipes are listed (with the 0.41 lantern and the 0.45 relics, sixteen), each saying what it needs",all(n in t for n in names) and t.count("Needs ")==16 and "pieces made" not in t,t[:200])
-    rec("Sheet","with no spares, nothing can be made yet, and the reason is shown",pg.locator("#modal [data-fmake]").count()==0 and "(you have 0 and" in t)
+    rec("Sheet","all ten recipes are listed under All pieces (with the 0.41 lantern and the 0.45 relics, sixteen); what is not ready says what it needs",all(n in t for n in names) and pg.evaluate("document.querySelectorAll('#modal details.fgall li').length")==16 and "Needs " in t and "pieces made" not in t,t[:200])
+    rec("Sheet","0.88: embers alone make the bell and the hearth pieces; a charm waits for two curios found, and says so",pg.locator("#modal [data-fmake='bell']").count()>=1 and pg.locator("#modal [data-fmake^='charm']").count()==0 and "curios found" in t)
     rec("Sheet","the sheet says who signs the piece",re.search(r"Today that is \S",t) is not None)
     bad+=["forge sheet: "+v for v in axe(pg)]
     closemodals(pg)
@@ -52,16 +52,16 @@ with sync_playwright() as p:
     sh=pg.inner_text("#modal .shelf")
     rec("Spares","the shelf shows no counts",not re.search(r"\d",sh),sh[:80])
     cid=list(s["curios"].keys())[0]; pg.tap(f"#modal [data-cur='{cid}']"); pg.wait_for_timeout(400); t=mt(pg)
-    rec("Spares","a curio's close-up says how many you have and how many are spare","You have 3, 2 spare" in t and "never your last one" in t,t[:160]); closemodals(pg)
+    rec("Spares","a curio's close-up says how many you have (0.88: spares no longer matter)","You have 3." in t and "spare" not in t,t[:160]); closemodals(pg)
     t=forge_sheet(pg); ti=known[0]; cname=names[ti]
-    rec("Make","with spares and embers, that realm's charm, the bell, the kettle, the stand and the chimes can be made",pg.locator(f"#modal [data-fmake='charm{ti}']").count()==1 and pg.locator("#modal [data-fmake='bell']").count()==1 and pg.locator("#modal [data-fmake='kettle']").count()==1,t[:100])
+    rec("Make","with spares and embers, that realm's charm, the bell, the kettle, the stand and the chimes can be made",pg.locator(f"#modal [data-fmake='charm{ti}']").count()>=1 and pg.locator("#modal [data-fmake='bell']").count()>=1 and pg.locator("#modal [data-fmake='kettle']").count()>=1,t[:100])
     unk=[x for x in range(5) if x not in known][0]
-    rec("Make","the compass can be made with 4 embers, but a charm of a realm not on the map cannot",pg.locator("#modal [data-fmake='compass']").count()==1 and pg.locator(f"#modal [data-fmake='charm{unk}']").count()==0)
+    rec("Make","the compass can be made with 4 embers, but a charm of a realm not on the map cannot",pg.locator("#modal [data-fmake='compass']").count()>=1 and pg.locator(f"#modal [data-fmake='charm{unk}']").count()==0)
     smith=st(pg)["hearth"]["slots"]; before=st(pg)
-    pg.tap(f"#modal [data-fmake='charm{ti}']"); pg.wait_for_timeout(600); t=mt(pg); s=st(pg)
+    pg.locator(f"#modal [data-fmake='charm{ti}']").first.tap(); pg.wait_for_timeout(600); t=mt(pg); s=st(pg)
     rec("Make","making a charm shows the piece, signed by the helper and dated",cname in t and "Forged by " in t and "Made with " in t and "2 embers" in t,t[:200])
-    rec("Make","it costs two embers and two spares from that realm, never a last copy",s["forge"]["spent"]==2 and s["forge"]["made"]==[f"charm{ti}"] and sum(before["curios"][k]["n"]-s["curios"][k]["n"] for k in s["curios"])==2 and all(v["n"]>=1 for v in s["curios"].values()),s["forge"])
-    L=s["forge"]["log"][f"charm{ti}"]; rec("Make","the signature is kept in the save",L["by"] and L["at"]==s["date"] and len(L["used"])==2,L)
+    rec("Make","0.88: it costs two embers and no curios",s["forge"]["spent"]==2 and s["forge"]["made"]==[f"charm{ti}"] and sum(before["curios"][k]["n"]-s["curios"][k]["n"] for k in s["curios"])==0,s["forge"])
+    L=s["forge"]["log"][f"charm{ti}"]; rec("Make","the signature is kept in the save",L["by"] and L["at"]==s["date"] and L["used"]==[],L)
     bad+=["made: "+v for v in axe(pg)]
     rec("Charm","the helper can put the charm on straight away",pg.locator(f"#modal [data-equip='charm{ti}']").count()==1)
     pg.tap(f"#modal [data-equip='charm{ti}']"); pg.wait_for_timeout(600); s=st(pg); wearer=[c for c in s["cards"] if c["keep"]==f"charm{ti}"]
@@ -113,7 +113,7 @@ with sync_playwright() as p:
     pm=pg.evaluate("async()=>{const cv=document.getElementById('hearthCv'),x=cv.getContext('2d');const px=(X,Y)=>Array.from(x.getImageData(X,Y,1,1).data).slice(0,3);const diff=(a,b)=>Math.max(...a.map((v,i)=>Math.abs(v-b[i])));let best=0,kettle=false;for(let s=0;s<8;s++){let legs=0;for(let y=55;y<=57;y++){if(diff(px(57,y),px(55,y))>12&&diff(px(71,y),px(73,y))>12)legs++;}best=Math.max(best,legs);const k=px(78,58);if(k[0]>k[1]&&k[1]>k[2]&&k[0]<240)kettle=true;await new Promise(r=>setTimeout(r,120));}return [best,kettle]}")
     rec("Hearth","the iron stand's legs and the copper kettle are drawn into the fire scene (sampled over a second, past the sparks)",pm[0]==3 and pm[1],pm)
     t=forge_sheet(pg)
-    rec("Hearth","made pieces show their signature instead of a Make button",t.count("Forged by ")==6 and pg.locator("#modal [data-fmake]").count()<=4 and pg.locator("#modal [data-fmake='kettle'],#modal [data-fmake='bell'],#modal [data-fmake='compass']").count()==0,t.count("Forged by "))
+    rec("Hearth","made pieces show their signature instead of a Make button",t.count("Forged by ")==6 and pg.locator("#modal [data-fmake='kettle'],#modal [data-fmake='bell'],#modal [data-fmake='compass']").count()==0,t.count("Forged by "))
     closemodals(pg); tabto(pg,"chronicle"); pg.evaluate("()=>{const b=document.querySelector('.tab[data-tab=\"book\"]');b&&b.click()}"); pg.wait_for_timeout(400); rb=pg.inner_text("#view-chronicle")
     rec("Ribbons","ribbons are retired (0.80): no list to name First Forging and Smith","First Forging" not in rb)
     # ---------- older saves, damaged saves ----------

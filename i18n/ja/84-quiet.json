@@ -7,7 +7,6 @@
  "Inked and fully charted. You could draw it all from memory.": "インクですっかり描きあがりました。もう見なくても、ぜんぶ描けそうです。",
  "<p class=\"small\"><b>Every realm.</b> {0}</p>": "<p class=\"small\"><b>どの地方も。</b> {0}</p>",
  "<button class=\"ghost marginlink\" id=\"btnEditPage\">Edit today’s page</button><div class=\"ephid\" hidden>{0}</div>": "<button class=\"ghost marginlink\" id=\"btnEditPage\">今日のページを直す</button><div class=\"ephid\" hidden>{0}</div>",
- "<h2>Edit today’s page</h2><div class=\"stack epl\">{0}</div><div class=\"row\" style=\"justify-content:center\"><button class=\"ghost\" data-close>Not now</button></div>": "<h2>今日のページを直す</h2><div class=\"stack epl\">{0}</div><div class=\"row\" style=\"justify-content:center\"><button class=\"ghost\" data-close>今はやめておく</button></div>",
  "<span class=\"nw\">Day {0}, {1}</span>": "<span class=\"nw\">{0}日め、{1}</span>",
  "After {0} {1} days.": "{0}の{1}の日を重ねると。",
  "After {0}.": "{0}のあとで。",

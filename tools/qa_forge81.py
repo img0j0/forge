@@ -17,7 +17,7 @@ with sync_playwright() as p:
     pg.add_init_script(CLK);pg.goto(P);pg.wait_for_selector('#titleGo');first_card(pg);closemodals(pg);pg.evaluate("l=>localStorage.setItem('forge-lang',l)",LANG)
     # no spares: nothing ready, no count on the button
     s=copy.deepcopy(S)
-    for k,v in s['curios'].items(): v['n']=1
+    s.setdefault('forge',{})['spent']=10**6  # 0.88: embers are the only thing the Forge spends
     setst(pg,s);pg.reload();pg.wait_for_timeout(1300);closemodals(pg);tabto(pg,'hearth')
     t=pg.inner_text('#hForge');chk('Hearth Forge button: no ember count',not EMB.search(t) and not re.search(r'\d',t),t)
     chk('…and nothing ready says nothing',pg.locator('#hForge small').count()==0,t)
@@ -28,7 +28,7 @@ with sync_playwright() as p:
     t=pg.inner_text('#hForge');chk('with spares it says something is ready',('Something is ready' in t) or ('作れるもの' in t),t)
     pg.screenshot(path=f'{out}/hearth.png')
     pg.click('#hForge');pg.wait_for_timeout(500);m=pg.inner_text('#modal')
-    chk('Forge sheet keeps embers and spares in one line, no pieces-made count',bool(EMB.search(m)) and 'pieces made' not in m and '点中' not in m,m[:160].replace('\n',' / '))
+    chk('Forge sheet: embers in one line, no pieces-made count',bool(EMB.search(m)) and 'pieces made' not in m and '点中' not in m,m[:160].replace('\n',' / '))
     pg.screenshot(path=f'{out}/forge.png');pg.add_script_tag(content=AXE)
     v=pg.evaluate("axe.run(document,{runOnly:['wcag2a','wcag2aa']}).then(r=>r.violations.map(v=>v.id+':'+v.nodes.length))");chk('axe on the Forge sheet',not v,v);closemodals(pg)
     # the reveal: today's card, turned and done

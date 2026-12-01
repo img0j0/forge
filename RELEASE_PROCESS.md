@@ -133,3 +133,4 @@ Shipped 0.85: main/gh-pages 7bab2af (Pages success, live blob 7080318 matches), 
 Shipped 0.86: main/gh-pages 1aaadcc, ios-app e1af5b3, Claude copy version 145 (1796095746-9400).
 Update 0.87: patches read base87.html; base86.html removed. Moon nights, sit by the fire. Checked: qa_moon87 (EN+JA) and the smoke set.
 Shipped 0.87: main/gh-pages 6a2d915 (Pages success, live blob 0d01d73 matches), ios-app cbfa2ca (Native builds success), Claude copy version 146 (1796097411-8288); smoke workflow green on GitHub for 0.85, 0.86 and 0.87.
+Update 0.88: patches read base88.html; base87.html removed. Easy Forge (embers only), mirror without a count, lone Forgeling beside the fire, Add to today's page. Checked: qa_easy88 (EN+JA), qa_35, qa_41, qa_45, qa_forge81, the smoke set.

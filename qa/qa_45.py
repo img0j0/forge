@@ -19,24 +19,24 @@ def rich(s,spare=2,days=30,lantern=True,made=()):
     s["explore"]={str(i):4 for i in range(10)}; s["forge"]={"spent":0,"made":(["xlantern"] if lantern else [])+list(made),"log":{},"bell":"","comp":"","compTo":-1}
     return s
 def load(pg,s): setst(pg,s); pg.reload(); pg.wait_for_timeout(900); closemodals(pg)
-def forge(pg): closemodals(pg); tabto(pg,"hearth"); pg.evaluate("document.getElementById('hForge').click()"); pg.wait_for_timeout(450)
+def forge(pg): closemodals(pg); tabto(pg,"hearth"); pg.evaluate("document.getElementById('hForge').click()"); pg.wait_for_timeout(450); pg.evaluate("()=>document.querySelectorAll('#modal details.fgall').forEach(d=>d.open=true)")  # 0.88: All pieces
 def hearthpx(pg): return pg.evaluate("document.getElementById('hearthCv').toDataURL()")
 with sync_playwright() as p:
     b=p.chromium.launch()
     ctx,pg=newpage(b); pg.goto(P); pg.wait_for_selector("#titleGo"); first_card(pg); closemodals(pg); base=st(pg)
     # ---------- the recipe is visible, and says what it needs ----------
-    s=rich(json.loads(json.dumps(base)),spare=1,lantern=False); load(pg,s); forge(pg); m=mt(pg)
-    rec("Recipe","the Forge lists the five bright relics, with what each needs",all(f"Relic of {n}" in m for n in ["Meadow","Ember","Tide","Frost","Dusk"]) and "Needs a spare of each of Meadow’s four curios and 8 embers (you have spares of 0 of 4" in m,m[-400:])
+    s=rich(json.loads(json.dumps(base)),spare=1,lantern=False); s["curios"].pop(REALM[0].split()[0],None); load(pg,s); forge(pg); m=mt(pg)  # 0.88: one Meadow curio not yet found
+    rec("Recipe","the Forge lists the five bright relics, with what each needs",all(f"Relic of {n}" in m for n in ["Meadow","Ember","Tide","Frost","Dusk"]) and "Needs 8 embers and all four Meadow curios found (you have" in m and "and 3)." in m,m[-400:])
     rec("Recipe","Shade relics wait for the lantern","Relic of Bramble" not in m)
-    rec("Recipe","without the spares there is no Make button",pg.locator("[data-fmake='relic0']").count()==0)
+    rec("Recipe","0.88: with a Meadow curio still unfound there is no Make button",pg.locator("[data-fmake='relic0']").count()==0)
     # ---------- forging a relic ----------
     s=rich(json.loads(json.dumps(base))); load(pg,s); before=hearthpx(pg); forge(pg); m=mt(pg)
     rec("Recipe","with the lantern, all ten relics are listed",all(f"Relic of {n}" in m for n in ["Meadow","Bramble","Void"]))
     v=axe(pg); rec("A11y","the Forge with relics has no accessibility violations",not v,v)
-    rec("Make","with a spare of each Meadow curio and 8 embers, Make it appears",pg.locator("[data-fmake='relic0']").count()==1)
-    pg.click("[data-fmake='relic0']"); pg.wait_for_timeout(700); m=mt(pg); s2=st(pg)
+    rec("Make","with all four Meadow curios found and 8 embers, Make it appears",pg.locator("[data-fmake='relic0']").count()>=1)
+    pg.locator("[data-fmake='relic0']").first.click(); pg.wait_for_timeout(700); m=mt(pg); s2=st(pg)
     rec("Make","the relic is forged and signed","Relic of Meadow" in m and "Forged by Pip" in m and "relic0" in s2["forge"]["made"],m[:200])
-    rec("Make","it used exactly one of each Meadow curio and 8 embers, never the last copy",all(s2["curios"][k]["n"]==1 for k in REALM[0].split()) and s2["forge"]["spent"]==8 and all(s2["curios"][k]["n"]==2 for k in REALM[1].split()))
+    rec("Make","0.88: it used 8 embers and no curios",all(s2["curios"][k]["n"]==s["curios"][k]["n"] for k in s["curios"]) and s2["forge"]["spent"]==8)
     rec("Make","the sheet says it sits by the fire and the tale has a closing line","on the shelf by the fire" in m and "closing line" in m)
     sm=pg.evaluate("[...document.querySelectorAll('#modal button')].filter(b=>b.getBoundingClientRect().height<44).map(b=>b.textContent.trim())"); rec("A11y","its buttons are 44-point targets",not sm,sm)
     pg.click("#modal [data-otale='0']"); pg.wait_for_timeout(500); m=mt(pg)
