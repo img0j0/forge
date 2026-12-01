@@ -130,3 +130,5 @@ Shipped 0.84: main/gh-pages b74f640 (Pages success, live blob 22b8458 matches), 
 Update 0.85: patches read base85.html; base84.html removed. Simpler: no pack countdown, Settings behind the gear, tabs that appear, one send sheet, no bests in the games list. Checked: qa_simpler85 (EN+JA), the smoke set, qa_tab78.
 Update 0.86: patches read base86.html; base85.html removed. Your size (A little / Some / Plenty) and notes for later. Checked: qa_size86 (EN+JA), qa_simpler85, the smoke set.
 Shipped 0.85: main/gh-pages 7bab2af (Pages success, live blob 7080318 matches), ios-app de3c678 (Native builds success), Claude copy version 144 (1796094718-1037).
+Shipped 0.86: main/gh-pages 1aaadcc, ios-app e1af5b3, Claude copy version 145 (1796095746-9400).
+Update 0.87: patches read base87.html; base86.html removed. Moon nights, sit by the fire. Checked: qa_moon87 (EN+JA) and the smoke set.

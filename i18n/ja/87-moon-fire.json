@@ -1,0 +1,10 @@
+{
+ "<p class=\"muted center small\">{0}</p><h2 class=\"center\">Closing the day</h2>{1}{2}{3}<div class=\"gnrow\">{4}<p>{5}</p></div><div class=\"stack\">{6}<button class=\"outline\" id=\"gnSit\">Sit by the fire a while</button><button class=\"primary\" id=\"gnGo\">Goodnight</button></div>": "<p class=\"muted center small\">{0}</p><h2 class=\"center\">一日をしめくくる</h2>{1}{2}{3}<div class=\"gnrow\">{4}<p>{5}</p></div><div class=\"stack\">{6}<button class=\"outline\" id=\"gnSit\">しばらく火のそばにいる</button><button class=\"primary\" id=\"gnGo\">おやすみなさい</button></div>",
+ "<button class=\"chip\" id=\"hFireside\">Sit by the fire a while</button>": "<button class=\"chip\" id=\"hFireside\">しばらく火のそばにいる</button>",
+ "Until I leave": "離れるまで",
+ "<p>Sit as long as you like. The fire will keep going.</p><div class=\"chips\">{0}</div><button class=\"ghost\" id=\"fsEnd\">Leave the fire</button>": "<p>好きなだけ座っていてください。火は燃えつづけます。</p><div class=\"chips\">{0}</div><button class=\"ghost\" id=\"fsEnd\">火のそばを離れる</button>",
+ "A full moon tonight": "今夜は満月",
+ "Your Forgelings will be out by the fire to watch it rise.": "フォージリングたちが火のそばに出て、月がのぼるのを見ています。",
+ "Ten minutes": "10分",
+ "Twenty minutes": "20分"
+}

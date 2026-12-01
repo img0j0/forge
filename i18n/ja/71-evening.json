@@ -22,7 +22,6 @@
  "A rest day. The fire kept itself, and so did you.": "休みの日。火はひとりでに燃えていて、あなたもゆっくりできました。",
  "Goodnight. Today counted.": "おやすみなさい。今日もちゃんと数に入っています。",
  "<button class=\"outline\" id=\"gnRead\">Read it to me</button>": "<button class=\"outline\" id=\"gnRead\">読み上げてもらう</button>",
- "<p class=\"muted center small\">{0}</p><h2 class=\"center\">Closing the day</h2>{1}{2}{3}<div class=\"gnrow\">{4}<p>{5}</p></div><div class=\"stack\">{6}<button class=\"primary\" id=\"gnGo\">Goodnight</button></div>": "<p class=\"muted center small\">{0}</p><h2 class=\"center\">一日をしめくくる</h2>{1}{2}{3}<div class=\"gnrow\">{4}<p>{5}</p></div><div class=\"stack\">{6}<button class=\"primary\" id=\"gnGo\">おやすみなさい</button></div>",
  "<div class=\"tale new\"><b>Lately</b><p>{0} It picked that up from you.</p></div>": "<div class=\"tale new\"><b>このごろ</b><p>{0}あなたから受けついだようです。</p></div>",
  "Close the day": "一日をしめくくる",
  "{0} is getting sleepy. Read today’s page together and say goodnight.": "{0}が眠そうです。今日のページを一緒に読んで、おやすみを言いましょう。",
