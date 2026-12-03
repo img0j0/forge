@@ -137,3 +137,4 @@ Update 0.88: patches read base88.html; base87.html removed. Easy Forge (embers o
 Shipped 0.88: main/gh-pages f33e6ca (Pages success, live blob 70ba787 matches), ios-app 9b97aa3 (Native builds success), Claude copy version 147 (1796100199-6334).
 Update 0.88.1: patches read base881.html; base88.html removed. A line under How much do you have today. Checked: qa_size86 (EN+JA).
 Shipped 0.88.1: main/gh-pages 47fdeca (Pages success, live blob 28cc661 matches), ios-app 68fe97c (Native builds success), Claude copy version 148 (1796131718-6d50).
+Update 0.89: patches read base89.html; base881.html removed. Swipe-down sheets, tab bar tucks on scroll, compact title, find a day, Not today. Checked: qa_iphone89 (EN+JA) and the smoke set.
